@@ -1,10 +1,4 @@
 name: Build and Publish
-
-on:
-  push:
-    branches:
-      - main
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,24 +6,26 @@ jobs:
       contents: write
       packages: write
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: "0"
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: '0'
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20.3.1
+    - name: Install root package
+      run: 'npm i
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20.3.1'
-      
-      - name: Install root package
-        run: |
-          npm i
-      
-      - name: Build packages
-        run: |
-          npm run build-workspace
+        '
+    - name: Build packages
+      run: 'npm run build-workspace
 
-      - name: Test packages
-        run: |
-          npm run test-workspace
+        '
+    - name: Test packages
+      run: npm run test-workspace
+'on':
+  push:
+    branches:
+    - main
+  workflow_dispatch: null
